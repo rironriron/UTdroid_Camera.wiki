@@ -1,6 +1,6 @@
 # カメラ
 * このサンプルコードでは、カメラのごく基本的な使い方を紹介する
-* ①オートフォーカス、②シャッター、③画像読み込み、には時間が掛かるため、処理が終わり次第コールバック関数が呼ばれる仕組みになっている
+* オートフォーカス、シャッター、画像読み込み、など時間が掛かる処理には、コールバック関数が用意されている
 
 #### 確認すべきファイル
 * manifests/AndroidManifest.xml
@@ -16,6 +16,33 @@
 
 
 ## コールバックの連鎖
+* 画面をタッチしたら（onTouchEvent）
+ * オートフォーカスを作動させる
+```
+    camera.autoFocus(autoFocusListener);
+```
+
+* オートフォーカスが完了したら（autoFocusListener）
+ * シャッターを切る
+```
+    camera.takePicture(shutterListener, null, null, jpegListener);
+```
+
+* シャッターが切れたら（shutterListener）
+ * 今回のサンプルでは何もしない
+```
+    /* 画面の暗転などのエフェクトはここに書くと良い */
+```
+
+* JPEG画像が生成されたら（jpegListener）
+ * SDカードに画像を保存
+```
+    /* データの書き込み処理 */
+    FileOutputStream fos = new FileOutputStream(filePath + fileName);
+    BufferedOutputStream bos = new BufferedOutputStream(fos);
+    bos.write(data);
+    bos.close();
+```
 
 
 ## ファインダーの縦横比がおかしい…？
