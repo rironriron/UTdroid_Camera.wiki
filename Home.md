@@ -45,6 +45,7 @@
     FileOutputStream fos = new FileOutputStream(filePath + fileName);
     BufferedOutputStream bos = new BufferedOutputStream(fos);
     bos.write(data);
+    bos.flush();
     bos.close();
 ```
 
